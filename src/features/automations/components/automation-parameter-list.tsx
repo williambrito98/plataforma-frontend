@@ -31,7 +31,7 @@ export function AutomationParameterList({
                 {parameter.label}
               </p>
               {parameter.required ? (
-                <Badge variant="error">Obrigatório</Badge>
+                <Badge variant="error" category="error">Obrigatório</Badge>
               ) : null}
             </div>
             <p className="text-sm text-muted-foreground max-xl:wrap-anywhere">

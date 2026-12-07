@@ -26,7 +26,7 @@ export function ProfileRoleCard({ role, permissions }: ProfileRoleCardProps) {
           <p className="text-sm font-medium text-foreground">Papel</p>
           <div className="flex flex-wrap gap-2">
             {role ? (
-              <Badge variant="success">{role.name}</Badge>
+              <Badge showDot={false}>{role.name}</Badge>
             ) : (
               <span className="text-sm text-muted-foreground">
                 Nenhum papel associado.

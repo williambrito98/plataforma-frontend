@@ -62,12 +62,15 @@ const badgeDotVariants = cva("size-1.5 shrink-0 rounded-full", {
 });
 
 type BadgeProps = React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants>;
+  VariantProps<typeof badgeVariants> & {
+    showDot?: boolean;
+  };
 
 function Badge({
   className,
   variant = "category",
   category = "fiscal",
+  showDot = true,
   children,
   ...props
 }: BadgeProps) {
@@ -77,24 +80,26 @@ function Badge({
       className={cn(badgeVariants({ variant, category }), className)}
       {...props}
     >
-      <span className="relative inline-flex size-1.5 shrink-0">
-        <span
-          data-slot="badge-ping"
-          aria-hidden
-          className={cn(
-            "absolute inset-0 rounded-full opacity-75",
-            badgeDotVariants({ variant, category }),
-          )}
-        />
-        <span
-          data-slot="badge-dot"
-          aria-hidden
-          className={cn(
-            "relative z-10 size-1.5 rounded-full",
-            badgeDotVariants({ variant, category }),
-          )}
-        />
-      </span>
+      {showDot ? (
+        <span className="relative inline-flex size-1.5 shrink-0">
+          <span
+            data-slot="badge-ping"
+            aria-hidden
+            className={cn(
+              "absolute inset-0 rounded-full opacity-75",
+              badgeDotVariants({ variant, category }),
+            )}
+          />
+          <span
+            data-slot="badge-dot"
+            aria-hidden
+            className={cn(
+              "relative z-10 size-1.5 rounded-full",
+              badgeDotVariants({ variant, category }),
+            )}
+          />
+        </span>
+      ) : null}
       {children}
     </span>
   );
